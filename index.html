@@ -476,6 +476,93 @@ details.ref > summary{cursor:pointer; font:700 13px var(--mono); color:var(--txt
   #toasts{top:auto; bottom:calc(16px + env(safe-area-inset-bottom,0px)); right:50%; transform:translateX(50%); width:92vw}
   body.touch #toasts{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ============================================================================
+   PANTALLA DE INICIO · MENÚ DE VIDEOJUEGO (rediseño 2026-12)
+   Poco texto: cada opción se explica en la barra de ayuda inferior (Farmito)
+   al pasar el cursor o al moverse con las flechas; las metas tienen un "?".
+   ============================================================================ */
+#title{position:fixed; inset:0; z-index:85; overflow:hidden; display:block; padding:0;
+  background:radial-gradient(ellipse at 72% 55%, #3B7BD0 0%, #1F4F9A 38%, #0F2552 100%); color:var(--ink)}
+#title .tRays{position:absolute; left:72%; top:55%; width:2400px; height:2400px; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.07) 0 8deg, transparent 8deg 16deg); animation:tGira 90s linear infinite}
+@keyframes tGira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#title .tStars span{position:absolute; color:#FFE38A; font-size:20px; pointer-events:none; animation:tBrilla 2.4s ease-in-out infinite alternate}
+@keyframes tBrilla{from{opacity:.25} to{opacity:1}}
+#title .tPodio{position:absolute; left:72%; bottom:70px; transform:translateX(-50%); width:440px; height:90px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(ellipse, #FFE38A 0%, rgba(255,201,60,.55) 40%, transparent 70%)}
+#title .tHero{position:absolute; left:72%; bottom:95px; transform:translateX(-50%); height:min(600px, calc(100vh - 230px)); display:flex; align-items:flex-end; pointer-events:none}
+#title .tHero img{height:100%; width:auto; filter:drop-shadow(0 14px 0 rgba(0,0,0,.25)); animation:rebote .9s ease-in-out infinite alternate; transform-origin:50% 100%}
+#title .tIzq{position:absolute; left:clamp(24px,6.5vw,90px); top:clamp(24px,7vh,72px); width:min(600px, 52vw)}
+#title .tLogo{font:400 clamp(64px,9.4vw,128px)/0.9 var(--logo); color:var(--yellow); letter-spacing:.02em;
+  text-shadow:0 5px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink), 4px 5px 0 var(--ink), -4px 5px 0 var(--ink), 0 12px 0 rgba(20,33,61,.35)}
+#title .etapa{display:inline-block; margin-top:14px; font:700 13px var(--mono); color:#0F2552; background:var(--yellow); border:3px solid var(--ink); border-radius:999px; padding:5px 14px; box-shadow:0 3px 0 var(--ink)}
+#title .etapa:empty{display:none}
+#title .tMenu{list-style:none; padding:0; margin:clamp(18px,4vh,34px) 0 0; display:flex; flex-direction:column; gap:14px}
+#title .tOp{position:relative; display:flex; align-items:center; gap:14px; width:min(470px,100%); padding:14px 22px; border:4px solid var(--ink); border-radius:18px;
+  background:#FBFDFF; font:400 22px var(--px); color:var(--ink); box-shadow:0 5px 0 var(--ink); letter-spacing:.02em; cursor:pointer; text-align:left;
+  transition:transform .12s, background .12s; white-space:nowrap}
+#title .tOp.main{background:var(--red); color:#fff; font-size:28px; padding:18px 22px}
+#title .tOp.main:hover{background:var(--red-hi)}
+#title .tOp.sel{background:var(--yellow); color:var(--ink); transform:translateX(26px)}
+#title .tOp.main.sel{background:var(--red-hi); color:#fff}
+#title .tOp.sel::before{content:"\25B6"; position:absolute; left:-42px; color:var(--yellow); font-size:26px; text-shadow:0 3px 0 var(--ink); animation:tFlecha .6s ease-in-out infinite alternate}
+@keyframes tFlecha{to{left:-34px}}
+#title .tOp:focus-visible{outline:4px solid #fff; outline-offset:3px}
+#title .tCod{display:flex; align-items:center; gap:10px; width:min(470px,100%); padding:10px 14px 10px 22px; border:4px solid var(--ink); border-radius:18px;
+  background:#FBFDFF; box-shadow:0 5px 0 var(--ink); transition:transform .12s, background .12s; cursor:pointer}
+#title .tCod.sel{background:var(--yellow); transform:translateX(26px)}
+#title .tCod.sel{position:relative} #title .tCod.sel::before{content:"\25B6"; position:absolute; left:-42px; color:var(--yellow); font-size:26px; text-shadow:0 3px 0 var(--ink); animation:tFlecha .6s ease-in-out infinite alternate}
+#title .tCod .lbl{font:400 22px var(--px); color:var(--ink); white-space:nowrap; margin-right:auto}
+#title .tCod input{width:118px; font:400 20px var(--px); letter-spacing:.08em; text-align:center; background:#fff; color:var(--ink); border:2px dashed var(--ink); border-radius:10px; padding:6px 6px}
+#title .tCod input::placeholder{color:#9AA8BC; letter-spacing:.04em}
+#title .tMini{width:40px; height:40px; border-radius:10px; border:3px solid var(--ink); background:#fff; color:var(--ink); font:400 20px var(--px); box-shadow:0 3px 0 var(--ink); cursor:pointer; display:grid; place-items:center; padding:0}
+#title .tMini.go{background:var(--red); color:#fff}
+#title .tMini:hover{background:var(--yellow); color:var(--ink)}
+#title .tMetas{position:absolute; right:clamp(16px,3vw,40px); top:36px; display:flex; gap:10px; align-items:center}
+#title .tMetas .tt0{font:400 18px var(--logo); color:#fff; letter-spacing:.04em; text-shadow:0 3px 0 var(--ink)}
+#title .tMeta{display:flex; gap:6px; align-items:center; background:#FBFDFF; border:3px solid var(--ink); border-radius:14px; padding:6px 12px; font:800 15px 'Libre Franklin',sans-serif; color:var(--ink); box-shadow:0 4px 0 var(--ink)}
+#title .tMeta i{font-style:normal; font-size:15px}
+#title .tQ{position:relative; display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--yellow); color:var(--ink); border:3px solid var(--ink);
+  font:400 17px/1 var(--px); cursor:help; box-shadow:0 3px 0 var(--ink); padding:0}
+#title .tQ .tTip{position:absolute; right:-8px; top:calc(100% + 14px); width:300px; background:#FBFDFF; color:var(--ink); border:3px solid var(--ink); border-radius:16px; padding:12px 14px;
+  font:500 15px/1.45 'Libre Franklin',sans-serif; text-align:left; box-shadow:0 5px 0 var(--ink); opacity:0; pointer-events:none; transition:opacity .15s; z-index:5; cursor:default}
+#title .tQ .tTip b{font-weight:800}
+#title .tQ .tTip::after{content:""; position:absolute; right:14px; bottom:100%; border:10px solid transparent; border-bottom-color:var(--ink)}
+#title .tQ:hover .tTip, #title .tQ:focus .tTip, #title .tQ:focus-within .tTip{opacity:1; pointer-events:auto}
+#title .tBar{position:absolute; left:0; right:0; bottom:0; min-height:96px; background:#0B1A3A; border-top:5px solid var(--gold); display:flex; align-items:center; gap:18px; padding:8px 34px; color:#EAF2FB}
+#title .tBar img{height:112px; width:auto; margin-top:-46px; flex:none}
+#title .tBar .tAyuda{flex:1; font:500 18px/1.4 'Libre Franklin',sans-serif; min-height:50px; display:flex; align-items:center}
+#title .tBar .tAyuda b{color:var(--yellow); font:400 19px var(--logo); letter-spacing:.04em; margin-right:10px; white-space:nowrap}
+#title .tPie{display:flex; flex-direction:column; align-items:flex-end; gap:6px; font:700 12px var(--mono); color:#9CB4D6; text-align:right; flex:none}
+#title .tPie kbd{display:inline-block; background:#FBFDFF; color:var(--ink); border:2px solid #9CB4D6; border-radius:6px; padding:1px 6px; font:700 12px var(--mono); margin:0 2px}
+#title .tPie a{color:#CFE1F7}
+/* Panel del docente (RF-01) */
+#title .tDoc{position:absolute; right:clamp(16px,4vw,60px); top:110px; width:min(470px, calc(100vw - 32px)); background:#FBFDFF; color:var(--ink); border:5px solid var(--ink); border-radius:22px;
+  box-shadow:0 8px 0 var(--ink); padding:18px 20px 16px; z-index:6}
+#title .tDoc h3{margin:0 0 4px; font:400 26px var(--logo); color:var(--blue); letter-spacing:.03em}
+#title .tDoc p{margin:0 0 12px; font:500 14px/1.4 'Libre Franklin',sans-serif; color:var(--txt2)}
+#title .tDoc .frm{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+#title .tDoc .frm > div{display:flex; flex-direction:column; justify-content:flex-end}
+#title .tDoc .frm > div.ancho{grid-column:span 2}
+#title .tDoc .lb{color:#3F5068}
+#title .tDoc input, #title .tDoc select{background:#fff; color:#14213D}
+body .tComoL p{margin:0 0 9px; font:500 16px/1.45 'Libre Franklin',sans-serif; color:var(--txt)} body .tComoL b{font-weight:800}
+#title .tDoc .acc{display:flex; justify-content:flex-end; margin-top:14px}
+@media (max-width:900px), (max-height:620px){
+  #title{overflow-y:auto}
+  #title .tHero, #title .tPodio{display:none}
+  #title .tIzq{position:relative; left:auto; top:auto; width:auto; margin:0 auto; padding:24px 18px 20px; max-width:520px}
+  #title .tMetas{position:relative; right:auto; top:auto; justify-content:center; flex-wrap:wrap; padding:0 12px}
+  #title .tBar{position:relative; flex-wrap:wrap; padding:14px 18px; margin-top:22px}
+  #title .tBar img{display:none}
+  #title .tPie{align-items:flex-start; text-align:left}
+  #title .tOp.sel, #title .tCod.sel{transform:none}
+  #title .tOp.sel::before, #title .tCod.sel::before{display:none}
+  #title .tCod{gap:6px; padding:8px 10px 8px 16px} #title .tCod .lbl{font-size:18px} #title .tCod input{width:84px; font-size:17px}
+  #title .tMini{width:36px; height:36px; font-size:17px} #title .tOp{font-size:20px} #title .tOp.main{font-size:24px}
+  #title .tDoc{position:fixed; top:50%; left:50%; right:auto; transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -572,31 +659,58 @@ details.ref > summary{cursor:pointer; font:700 13px var(--mono); color:var(--txt
 
 <!-- 2.8 Pantalla de título -->
 <div id="title">
-  <div class="marco">
-    <div class="heroT"><img id="titleSprite" alt="Farmito, la cápsula repartidora, saludando"></div>
-    <div class="txt">
-      <div class="logo">FARMITO<small>CLÁSICO</small></div><br>
-      <div class="sub">Simulador de compras e inventario de una droguería</div>
-      <div class="etapa" id="etapaBadge"></div>
-      <span class="bocadillo">«¡Hola, hola! Soy Farmito. ¡Yo pronostico, tú decides qué pedir!»</span>
-      <p class="cred">Eres el analista de compras de la Droguería Central de <b>Ciudad Vesper</b>, en la república ficticia de Vesper. Cada ronda es una semana: compras a laboratorios nacionales e importadores, almacenas bajo condiciones reguladas y surtes a las farmacias. Todo se mide en <b>Farmacoins (FC)</b>.</p>
-      <p class="cred">Tu desempeño se evalúa con tres indicadores: <b>nivel de servicio</b>, <b>costo total de inventario</b> y <b>porcentaje de merma</b>.</p>
-      <div class="fila">
-        <button class="btn big" id="btnStart" type="button">▶ EMPEZAR PARTIDA</button>
-        <div class="semilla"><label class="lb" for="semillaIn">SEMILLA</label>
-          <input type="number" id="semillaIn" placeholder="aleatoria" min="0"></div>
+  <div class="tRays"></div>
+  <div class="tStars" aria-hidden="true"><span style="left:61%;top:17%">&#10022;</span><span style="left:91%;top:27%">&#10022;</span><span style="left:56%;top:47%;font-size:15px;animation-delay:.8s">&#10022;</span><span style="left:95%;top:58%;font-size:14px;animation-delay:1.3s">&#10022;</span><span style="left:80%;top:14%;font-size:14px;animation-delay:.4s">&#10022;</span></div>
+  <div class="tPodio"></div>
+  <div class="tHero"><img id="titleSprite" alt="Farmito, la cápsula repartidora, celebrando"></div>
+
+  <div class="tMetas">
+    <span class="tt0">TUS METAS</span>
+    <span class="tMeta">Servicio <i style="color:#1A6B36">&#9650;</i></span>
+    <span class="tMeta">Costo <i style="color:#B3261E">&#9660;</i></span>
+    <span class="tMeta">Merma <i style="color:#B3261E">&#9660;</i></span>
+    <span class="tQ" tabindex="0" role="button" aria-label="¿Cómo gano?">?<span class="tTip" role="tooltip">
+      <b>Nivel de servicio &#9650;</b> De cada 100 cajas que te piden, ¿cuántas entregaste? Mientras más alto, mejor.<br>
+      <b>Costo de inventario &#9660;</b> Lo que te cuesta tener medicinas guardadas. Mientras más bajo, mejor.<br>
+      <b>Merma &#9660;</b> Medicinas que se vencieron o se dañaron. Lo ideal es cero.</span></span>
+  </div>
+
+  <div class="tIzq">
+    <div class="tLogo">FARMITO</div>
+    <div class="etapa" id="etapaBadge"></div>
+    <div class="tMenu" role="menu" aria-label="Menú principal">
+      <button class="tOp main sel" id="btnStart" type="button" role="menuitem" data-ayuda="iniciar">&#9654;&nbsp; INICIAR PARTIDA</button>
+      <div class="tCod" id="tCod" data-ayuda="codigo">
+        <label class="lbl" for="semillaIn">CON CÓDIGO</label>
+        <input type="text" id="semillaIn" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="00000" autocomplete="off" aria-label="Código de partida (solo números)">
+        <button class="tMini" id="tCodAzar" type="button" title="Elegir un código al azar" aria-label="Código al azar">&#8635;</button>
+        <button class="tMini go" id="tCodJugar" type="button" title="Jugar con este código" aria-label="Jugar con este código">&#9654;</button>
       </div>
-      <details class="cfg"><summary>CONFIGURACIÓN DEL DOCENTE (RF-01)</summary>
-        <div class="frm">
-          <div><label class="lb" for="cfgCaja">CAPITAL INICIAL (FC)</label><input type="number" id="cfgCaja" min="1000" step="1000"></div>
-          <div><label class="lb" for="cfgGen">ALMACÉN GENERAL (CAJAS)</label><input type="number" id="cfgGen" min="1000" step="500"></div>
-          <div><label class="lb" for="cfgFrio">CAVA DE FRÍO (CAJAS)</label><input type="number" id="cfgFrio" min="100" step="100"></div>
-          <div><label class="lb" for="cfgSemana">SEMANA INICIAL (DEMO)</label><input type="number" id="cfgSemana" min="1" max="40" step="1" placeholder="1"></div>
-          <div class="ancho"><label class="lb" for="cfgEvento">EVENTO EN LA 1.ª RONDA EN VIVO (DEMO)</label><select id="cfgEvento"><option value="">Ninguno (al azar)</option></select></div>
-        </div>
-      </details>
-      <p class="pie">Con la misma semilla, la misma configuración y las mismas decisiones, dos grupos enfrentan exactamente el mismo escenario (RNF-05).<br>
-      Prototipo educativo · Proyecto de grado, Escuela de Ingeniería Industrial (UCAB). El país, las instituciones, las leyes, los laboratorios, los importadores y las farmacias son ficticios; el Farmacoin es la moneda ficticia del simulador.</p>
+      <button class="tOp" id="tComo" type="button" role="menuitem" data-ayuda="como">CÓMO SE JUEGA</button>
+      <button class="tOp" id="tDocBtn" type="button" role="menuitem" data-ayuda="docente">MODO DOCENTE</button>
+    </div>
+  </div>
+
+  <div class="tDoc hide" id="tDoc" role="dialog" aria-label="Configuración del docente">
+    <h3>MODO DOCENTE</h3>
+    <p>Ajusta la partida antes de empezar. Si dejas un campo vacío, se usa el valor normal.</p>
+    <div class="frm">
+      <div><label class="lb" for="cfgCaja">CAPITAL INICIAL (FC)</label><input type="number" id="cfgCaja" min="1000" step="1000"></div>
+      <div><label class="lb" for="cfgGen">ALMACÉN GENERAL (CAJAS)</label><input type="number" id="cfgGen" min="1000" step="500"></div>
+      <div><label class="lb" for="cfgFrio">CAVA DE FRÍO (CAJAS)</label><input type="number" id="cfgFrio" min="100" step="100"></div>
+      <div><label class="lb" for="cfgSemana">SEMANA INICIAL (DEMO)</label><input type="number" id="cfgSemana" min="1" max="40" step="1" placeholder="1"></div>
+      <div class="ancho"><label class="lb" for="cfgEvento">EVENTO EN LA 1.ª RONDA EN VIVO (DEMO)</label><select id="cfgEvento"><option value="">Ninguno (al azar)</option></select></div>
+    </div>
+    <div class="acc"><button class="btn b2" id="tDocOk" type="button">LISTO</button></div>
+  </div>
+
+  <div class="tBar">
+    <img id="titleMini" alt="">
+    <div class="tAyuda" id="tAyuda" aria-live="polite"></div>
+    <div class="tPie">
+      <span><kbd>&#8593;</kbd><kbd>&#8595;</kbd> elegir &nbsp; <kbd>Enter</kbd> aceptar</span>
+      <span>Proyecto de grado · UCAB · Todo es ficticio</span>
+      <span>Observaciones: <a href="mailto:farmitosimuladores@gmail.com">farmitosimuladores@gmail.com</a></span>
     </div>
   </div>
 </div>
@@ -4639,7 +4753,7 @@ function preJugar(n){
   return k;
 }
 
-/* arrancar(): botón EMPEZAR PARTIDA → configura, crea el estado y muestra el depósito */
+/* arrancar(): botón INICIAR PARTIDA → configura, crea el estado y muestra el depósito */
 function arrancar(){
   /* Configuración del docente (RF-01): portada o parámetros de la URL */
   const url = new URLSearchParams(location.search);
@@ -4688,8 +4802,8 @@ document.getElementById('etapaBadge').textContent = ETAPA < 7
 /* Animación del sprite en la pantalla de título */
 (function(){
   const im = document.getElementById('titleSprite'); let f = 0;
-  const poses = ['feliz','feliz','normal','talk','feliz','pensando','party'];
-  im.src = farmiURL('feliz');
+  const poses = ['party','feliz','party','talk','feliz','party','pensando'];
+  im.src = farmiURL('party');
   setInterval(()=>{ if(document.getElementById('title').classList.contains('hide')) return;
     f++; im.src = farmiURL(poses[f % poses.length]); }, 1600);
 })();
@@ -4701,6 +4815,82 @@ document.getElementById('etapaBadge').textContent = ETAPA < 7
   if(m === '0') AU.musOn = false;
   if(s === '0') AU.sfxOn = false;
   pintaAudioBtns();
+})();
+</script>
+<script>
+/* ============================================================================
+   PANTALLA DE INICIO · lógica del menú (barra de ayuda, teclado, código
+   numérico, cómo se juega y panel del docente). Los ids que usa arrancar()
+   (btnStart, semillaIn, cfg*) no cambian.
+   ============================================================================ */
+(function(){
+  const T = document.getElementById('title');
+  const AYUDA = {
+    iniciar:['INICIAR PARTIDA','Empiezas tu primera semana como comprador de la droguería. Farmito te acompaña.'],
+    codigo:['CON CÓDIGO','Escribe el mismo número que otro grupo y les toca exactamente el mismo juego. ¿Sin número? El botón ↻ elige uno al azar.'],
+    como:['CÓMO SE JUEGA','Farmito te explica el juego en un minuto: qué haces, cómo ganas y cómo te mueves.'],
+    docente:['MODO DOCENTE','Solo para el profesor: dinero inicial, tamaño del almacén y opciones de demostración.']
+  };
+  const ayudaEl = document.getElementById('tAyuda');
+  const items = [...T.querySelectorAll('[data-ayuda]')];
+  function elegir(el){
+    items.forEach(x=>x.classList.toggle('sel', x===el));
+    const a = AYUDA[el.dataset.ayuda];
+    ayudaEl.innerHTML = '<b>'+a[0]+'</b><span>'+a[1]+'</span>';
+  }
+  items.forEach(el=>{
+    el.addEventListener('mouseenter', ()=>elegir(el));
+    el.addEventListener('focusin', ()=>elegir(el));
+  });
+  elegir(items[0]);
+  document.getElementById('titleMini').src = farmiURL('feliz');
+
+  /* Teclado: flechas para moverse por el menú (Enter activa el botón enfocado) */
+  T.addEventListener('keydown', ev=>{
+    if(T.classList.contains('hide') || !document.getElementById('tDoc').classList.contains('hide')) return;
+    if(ev.key!=='ArrowDown' && ev.key!=='ArrowUp') return;
+    ev.preventDefault();
+    const i = Math.max(0, items.findIndex(x=>x.classList.contains('sel')));
+    const n = items[(i + (ev.key==='ArrowDown'?1:items.length-1)) % items.length];
+    (n.matches('button') ? n : n.querySelector('input')).focus();
+  });
+  setTimeout(()=>{ if(!T.classList.contains('hide')) document.getElementById('btnStart').focus({preventScroll:true}); }, 50);
+
+  /* Código de partida: solo números */
+  const cod = document.getElementById('semillaIn');
+  cod.addEventListener('input', ()=>{ const v = cod.value.replace(/\D+/g,'').slice(0,9); if(v!==cod.value) cod.value = v; });
+  cod.addEventListener('keydown', ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); document.getElementById('btnStart').click(); } });
+  document.getElementById('tCod').addEventListener('click', ev=>{ if(!ev.target.closest('button')) cod.focus(); });
+  document.getElementById('tCodAzar').addEventListener('click', ()=>{
+    cod.value = String(10000 + Math.floor(Math.random()*90000)); cod.focus(); playSfx('click');
+  });
+  document.getElementById('tCodJugar').addEventListener('click', ()=>{
+    if(cod.value===''){ cod.focus(); ayudaEl.innerHTML = '<b>CON CÓDIGO</b><span>Primero escribe un número, o pulsa ↻ para elegir uno al azar.</span>'; return; }
+    document.getElementById('btnStart').click();
+  });
+
+  /* Cómo se juega: explicación sencilla (la ayuda completa sigue en el botón ? del juego) */
+  document.getElementById('tComo').addEventListener('click', ()=>{
+    playSfx('click');
+    const d = modal('CÓMO SE JUEGA',
+      '<div class="tComoL">'+
+      '<p><b>Tu trabajo:</b> compras medicinas, las guardas en el almacén y las envías a las farmacias.</p>'+
+      '<p><b>Cada ronda es una semana:</b> decides qué comprar y luego pulsas EJECUTAR RONDA.</p>'+
+      '<p><b>El dinero:</b> se paga en '+esc(MONEDA.nom)+' ('+MONEDA.sigla+'), una moneda inventada.</p>'+
+      '<p><b>Moverte:</b> flechas o WASD, o haz clic en el piso.</p>'+
+      '<p><b>Entrar a un módulo:</b> haz clic en un escritorio, o acércate y pulsa E.</p></div>'+
+      '<div class="warnbox b"><span class="h">CÓMO GANAS</span>'+
+      '<b>Servicio alto:</b> entrega lo que te piden. <b>Costo bajo:</b> no guardes de más. <b>Merma baja:</b> que no se te venza nada.</div>'+
+      '<div class="warnbox y"><span class="h">PIÉNSALO ASÍ</span>Es como una tienda de barrio: no quieres que le falte nada al cliente, pero tampoco llenar la bodega de cosas que se dañan.</div>',
+      '<button class="btn b2" data-cerrar type="button">¡ENTENDIDO!</button>');
+    d.style.zIndex = 95;
+  });
+
+  /* Modo docente */
+  const doc = document.getElementById('tDoc');
+  document.getElementById('tDocBtn').addEventListener('click', ()=>{ doc.classList.toggle('hide'); playSfx('click'); if(!doc.classList.contains('hide')) document.getElementById('cfgCaja').focus(); });
+  document.getElementById('tDocOk').addEventListener('click', ()=>{ doc.classList.add('hide'); document.getElementById('tDocBtn').focus(); });
+  doc.addEventListener('keydown', ev=>{ if(ev.key==='Escape'){ doc.classList.add('hide'); document.getElementById('tDocBtn').focus(); } });
 })();
 </script>
 </body>
